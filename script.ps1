@@ -1,5 +1,5 @@
 .//.venv/scripts/activate.ps1;
-cd frontend;
+Set-Location frontend;
 npm run build;
-cd ../backend;
+Set-Location ../backend;
 python app.py;

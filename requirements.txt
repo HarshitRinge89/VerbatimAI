@@ -4,3 +4,5 @@ python-docx
 ffmpeg
 flask_cors
 reportlb
+requests python-dotenv
+google-genai

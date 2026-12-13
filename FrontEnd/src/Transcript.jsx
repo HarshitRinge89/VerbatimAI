@@ -1,3 +1,4 @@
+
 import React, {
   forwardRef,
   useCallback,
@@ -25,13 +26,43 @@ const countWords = (text) => {
   return t ? t.split(/\s+/).length : 0;
 };
 
-const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName ="Transcript",extension="txt" }, ref) {
-
+const Transcript = forwardRef(function Transcript(
+  {
+    transcript = "",
+    html = "",
+    onChange,
+    onExport,
+    fileName = "Transcript",
+    extension = "txt",
+  },
+  ref
+) {
   const editorRef = useRef(null);
+
   const [wordCount, setWordCount] = useState(0);
   const [isEmpty, setIsEmpty] = useState(true);
   const [active, setActive] = useState({});
-  // const [autoFormat, setAutoFormat] = useState(true);
+
+  useEffect(() => {
+  const el = editorRef.current;
+  if (!el) return;
+
+  // Parent state is the source of truth.
+  if (html) {
+    if (el.innerHTML !== html) {
+      el.innerHTML = html;
+    }
+  } else {
+    if (el.textContent !== transcript) {
+      el.textContent = transcript;
+    }
+  }
+
+  const text = el.innerText || el.textContent || "";
+
+  setWordCount(countWords(text));
+  setIsEmpty(text.trim() === "");
+}, [transcript, html]);
 
   const sync = useCallback(() => {
     const el = editorRef.current;
@@ -66,7 +97,10 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
 
   useEffect(() => {
     document.addEventListener("selectionchange", refreshActive);
-    return () => document.removeEventListener("selectionchange", refreshActive);
+
+    return () => {
+      document.removeEventListener("selectionchange", refreshActive);
+    };
   }, [refreshActive]);
 
   const exec = (cmd) => {
@@ -77,7 +111,9 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
   };
 
   const clear = () => {
-    if (editorRef.current) editorRef.current.innerHTML = "";
+    if (editorRef.current) {
+      editorRef.current.innerHTML = "";
+    }
     sync();
   };
 
@@ -102,33 +138,41 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
 
   const handlePaste = (e) => {
     e.preventDefault();
+
     const text = e.clipboardData.getData("text/plain");
     document.execCommand("insertText", false, text);
+
     sync();
   };
 
   const handleExport = () => {
     const el = editorRef.current;
     if (!el || !el.innerText.trim()) return;
-    const text=el.innerText;
 
-    if(onExport){
-      onExport({
-        text,fileName,extension
-      });
+    const text = el.innerText;
+
+    if (onExport) {
+      onExport({ text, fileName, extension });
       return;
     }
-    const mimeTypes={
-      txt:"text/plain",
-      docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      pdf:"application/pdf"
+
+    const mimeTypes = {
+      txt: "text/plain",
+      docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      pdf: "application/pdf",
     };
-    const blob = new Blob([text], { type: mimeTypes[extension] });
+
+    const blob = new Blob([text], {
+      type: mimeTypes[extension],
+    });
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
     link.download = `${fileName}.${extension}`;
     link.click();
+
     URL.revokeObjectURL(url);
   };
 
@@ -154,16 +198,6 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
           <h3>📃 Transcript</h3>
           <p>Edit your transcription before exporting</p>
         </div>
-
-        {/* <label className="tr-toggle">
-          <span>Auto format</span>
-          <input
-            type="checkbox"
-            checked={autoFormat}
-            onChange={(e) => setAutoFormat(e.target.checked)}
-          />
-          <span className="tr-switch" />
-        </label> */}
       </div>
 
       <div className="tr-editor-wrap">
@@ -177,8 +211,7 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
           {LISTS.map((f) => (
             <ToolButton key={f.cmd} {...f} />
           ))}
-
-          </div>
+        </div>
 
         <div
           ref={editorRef}
@@ -195,17 +228,18 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName 
         <span>Words: {wordCount}</span>
 
         <button
-            type="button"
-            className="tr-clear"
-            title="Export"
-            disabled={isEmpty}
-            onMouseDown={(e) => {
-              e.preventDefault();
-              handleExport();
-            }}
-          >
-            Download
-          </button>
+          type="button"
+          className="tr-clear"
+          title="Export"
+          disabled={isEmpty}
+          onMouseDown={(e) => {
+            e.preventDefault();
+            handleExport();
+          }}
+        >
+          Download
+        </button>
+
         <button
           type="button"
           className="tr-clear"

@@ -16,6 +16,7 @@ function Dashboard(){
     const closeSidebar=()=>{
       setIsOpen(false);
     };
+    const [activeTab, setActiveTab] = useState("Home");
   return(
     <div className={`app-shell ${isOpen?'sidebar-open':''}`}>
       <Navbar toggleSideBar={toggleSideBar}/>
@@ -28,8 +29,12 @@ function Dashboard(){
         />
       )}
       <div className="app-layout">
-        <Sidebar closeSidebar={closeSidebar}/>
-        <Content />
+        <Sidebar 
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        closeSidebar={closeSidebar}        
+        />
+        <Content activeTab={activeTab}/>
       </div>
     </div>
   );

@@ -6,7 +6,11 @@ from docx import Document
 import tempfile
 from flask_cors import CORS
 from io import BytesIO
+import requests
+from dotenv import load_dotenv
+from google import genai
 
+load_dotenv()
 app=Flask(__name__)
 CORS(app)
 
@@ -124,6 +128,71 @@ def home(path):
         return send_from_directory(FRONTEND_DIR,path)
 
     return send_from_directory(FRONTEND_DIR,"index.html")
+
+@app.route("/api/summarize",methods=["POST"])
+def summarize():
+    data = request.get_json(silent=True)
+
+    if not data:
+        return jsonify({"error": "Invalid JSON request"}), 400
+
+    transcript = data.get("transcript", "").strip()
+
+    if not transcript:
+        return jsonify({"error": "Transcript cannot be empty"}), 400
+
+    api_key = os.getenv("GEMINI_API_KEY")
+
+    if not api_key:
+        return jsonify({"error": "Gemini API key is not configured"}), 500
+
+    SYSTEM_PROMPT = """
+    You are an intelligent AI note-taking assistant.
+
+    Summarize the provided transcript.
+
+    Follow these instructions:
+    1. Identify the main topic.
+    2. Extract important concepts and information.
+    3. Organize the summary using meaningful headings.
+    4. Use bullet points wherever appropriate.
+    5. Preserve technical terminology, definitions and important facts.
+    6. Remove filler words and unnecessary repetition.
+    7. Do not introduce information that is not present in the transcript.
+    8. If the transcript is unclear, do not invent missing information.
+
+    Format your response in html.
+    """
+
+    try:
+        client = genai.Client(api_key=api_key)
+
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=f"""
+            {SYSTEM_PROMPT}
+
+            TRANSCRIPT:
+            {transcript}
+            """
+        )
+
+        summary = response.text
+
+        if not summary:
+            raise ValueError("Gemini returned an empty summary")
+
+        return jsonify({"summary": summary})
+
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+
+        return jsonify({
+            "error": "Gemini summarization failed",
+            "details": str(e)
+        }), 500
+
 
 if __name__=="__main__":
     app.run(debug=True,port=5000)
