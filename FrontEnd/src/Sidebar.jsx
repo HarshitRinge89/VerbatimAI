@@ -1,6 +1,14 @@
 const mainLinks = [
   { icon: <svg className="icons" xmlns="http://www.w3.org/2000/svg"viewBox="0 0 640 640"><path d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"/></svg>, label: "Home", active: true },
   { icon: <svg className="icons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 373.5C544 390.5 537.3 406.8 525.3 418.8L418.7 525.3C406.7 537.3 390.4 544 373.4 544L160 544zM485.5 368L392 368C378.7 368 368 378.7 368 392L368 485.5L485.5 368z"/></svg>, label: "Summarize" },
+  { icon: (
+    <svg className="icons" xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 640 640">
+      <path d="M160 64C107 64 64 107 64 160V480C64 533 107 576 160 576H480C533 576 576 533 576 480V160C576 107 533 64 480 64H160ZM192 176H448C465.7 176 480 190.3 480 208S465.7 240 448 240H192C174.3 240 160 225.7 160 208S174.3 176 192 176ZM192 288H448C465.7 288 480 302.3 480 320S465.7 352 448 352H192C174.3 352 160 337.7 160 320S174.3 288 192 288ZM192 400H352C369.7 400 384 414.3 384 432S369.7 464 352 464H192C174.3 464 160 449.7 160 432S174.3 400 192 400Z"/>
+    </svg>
+  ),
+  label: "My Notes"
+},
 ];
 
 const quickActions = [
@@ -15,7 +23,7 @@ export default function Sidebar({closeSidebar,activeTab,onSelectTab}) {
 
         <nav className="sidebar__nav" aria-label="Main navigation">
           {mainLinks.map((item) => {
-            const tab = item.label === "Home" ? "Home" : "Summarize";
+            const tab = item.label;
 
             return (
               <button

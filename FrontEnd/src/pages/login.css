@@ -1,52 +1,77 @@
-body{
-    background-color: var(--bg);
-}
-.auth-container{
-    margin-top:10vh;
-    background-color: var(--surface);
-    height: 85vh;
-    width: 400px;
-    justify-self: center;
-    padding:25px;
-    border-radius: 10px;
-}
-.btn{
-    background-color: var(--primary);
-    border-radius: 8px;
-    color: var(--text);
-    width: 100%;
-    height: 5vh;
+
+.auth-container {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
 }
 
-.input-group {
-  text-align: left;
-  margin-bottom: 50px;
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
-input{
-    width:100%;
-    height: 5vh;
+.auth-card h1 {
+  margin: 0;
+  color: var(--text);
 }
-.input-group label {
+
+.auth-card p {
+  color: var(--text-muted);
+}
+
+.auth-card label {
+  color: var(--text);
   font-size: 14px;
-  font-weight: 600;
 }
 
-.input-group input,
-.input-group select {
+.auth-card input {
   width: 100%;
   padding: 12px;
-  margin-top: 6px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  border: 1px solid var(--primary);
-  font-size: 14px;
-  transition: 0.2s;
+  outline: none;
 }
 
-/* Focus effect */
-.input-group input:focus,
-.input-group select:focus {
-  border-color: var(--border);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+.auth-card input:focus {
+  border-color: var(--primary);
+}
+
+.auth-card button {
+  padding: 12px;
+  margin-top: 8px;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  color: #ff7777;
+  font-size: 14px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-switch a {
+  color: var(--primary);
 }

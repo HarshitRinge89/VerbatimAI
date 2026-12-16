@@ -1,8 +1,11 @@
-/* Center dashboard styles. Theme colors are defined in index.css using HSL variables. */
 .content {
-    width: 100%;
+    flex:1 1 0%;
+    width: 0;
     min-width: 0;
     padding: 24px;
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 .welcome-banner {
     position: relative;
@@ -13,8 +16,8 @@
     overflow: hidden;
     padding: 28px 30px;
     margin-bottom: 18px;
-    background: linear-gradient(115deg, hsl(171, 42%, 17%), hsl(171, 18%, 3%) 72%);
-    border: 1px solid hsl(171, 38%, 27%);
+    background: linear-gradient(135deg, hsl(7, 20%, 20%), hsl(196, 40%, 14%) 72%);
+    border: 1px solid hsl(7, 20%, 20%);
     border-radius: var(--radius-lg);
 }
 .welcome-banner::after {
@@ -93,7 +96,8 @@
 .dashboard-grid {
     display: grid;
     grid-template-columns: minmax(255px, 1.03fr) minmax(245px, 0.83fr) minmax(300px, 1.08fr);
-    align-items: start;
+    align-items: stretch;
+    flex:1;
     gap: 16px;
 }
 .dashboard-column {
@@ -153,7 +157,7 @@
     padding: 9px 12px;
     border: 1px solid transparent;
     border-radius: 9px;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 650;
     transition: background .15s ease, border-color .15s ease;
 }
@@ -186,32 +190,48 @@
     font-size: 10px;
     white-space: nowrap;
 }
+.dashboard-column:nth-child(2){
+    grid-template-rows: 1fr auto;
+}
+.dashboard-column:nth-child(2)>.panel:first-child{
+    display: flex;
+    flex-direction: column;
+}
+.dashboard-column:nth-child(2)>.panel:first-child button --full{
+    margin-top: auto;
+}
 .format-panel {
+    display: flex;
+    align-items: center;
+    gap:12px;
     padding: 14px;
 }
 .field-label {
     display: block;
     margin: 12px 0 6px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 .field-input {
     display: block;
     width: 100%;
-    min-height: 38px;
+    min-height: 42px;
     padding: 9px 11px;
     color: var(--text);
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 8px;
     outline: none;
-    font-size: 12px;
+    font-size: 14px;
 }
 .field-input:focus {
     border-color: var(--primary);
 }
 
 .tr-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -278,6 +298,9 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
+    flex:1;
+    display: flex;
+    flex-direction: column;
 }
 .tr-toolbar {
     display: flex;
@@ -310,8 +333,8 @@
     margin: 0 6px;
 }
 .tr-editor {
+    flex:1;
     min-height: 220px;
-    max-height: 360px;
     overflow-y: auto;
     padding: 16px;
     outline: none;
@@ -339,6 +362,8 @@
     margin-top: 14px;
     font-size: 13px;
     color: var(--text-muted);
+    margin-top:auto;
+    padding-top: 14px;
 }
 .tr-clear {
     background: var(--surface);
@@ -460,6 +485,138 @@
 .note-item__menu:hover {
     background: var(--surface-hover);
 }
+
+.my-notes {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.my-notes__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.my-notes__header h1 {
+  margin: 6px 0;
+}
+
+.my-notes__header p {
+  color: var(--text-secondary);
+}
+
+.my-notes__count {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.my-notes__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.my-notes__textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.my-notes__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.my-notes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.my-notes__card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.my-notes__card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.my-notes__card-header h3 {
+  overflow-wrap: anywhere;
+}
+
+.my-notes__card-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.my-notes__card-actions button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.my-notes__preview {
+  margin: 16px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.my-notes__card time {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.my-notes__empty {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.my-notes__empty span {
+  font-size: 40px;
+}
+
+.notes-error {
+  color: #ef4444;
+  margin-bottom: 12px;
+}
+
+.notes-message {
+  color: #16a34a;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .my-notes {
+    padding: 14px;
+  }
+
+  .my-notes__header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .my-notes__card-header {
+    flex-wrap: wrap;
+  }
+}
+
 /*.activity-panel {
     padding-bottom: 20px;
 }
@@ -550,6 +707,9 @@
         grid-column: auto;
         grid-template-columns: minmax(0, 1fr);
         gap: 13px;
+    }
+    .dashboard-column:nth-child(2) {
+        grid-template-rows: none;
     }
     .tr-card {
         padding: 14px;

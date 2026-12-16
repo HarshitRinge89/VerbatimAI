@@ -3,6 +3,6 @@ openai-whisper
 python-docx
 ffmpeg
 flask_cors
-reportlb
+reportlab
 requests python-dotenv
 google-genai
