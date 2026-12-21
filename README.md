@@ -1,260 +1,214 @@
-# 🎙️ VerbatimAI – AI-Powered Speech-to-Text & Note Taking
+# VerbatimAI
 
-**VerbatimAI** is an AI-powered speech-to-text application that converts audio recordings into editable text transcripts. It allows users to upload existing audio files or record audio directly through their microphone and transform spoken content into written notes.
+**AI-Powered Speech-to-Text & Note-Taking Application**
 
-Built using React, Flask, and OpenAI Whisper, VerbatimAI aims to make transcription and note-taking faster, simpler, and more accessible.
+VerbatimAI is a web-based application that converts speech into editable text using OpenAI Whisper. It allows users to upload audio files or record audio directly through their browser, generate transcripts, format them, and download them as documents.
 
----
+The project combines a React frontend with a Python Flask backend to provide a simple transcription and note-taking experience.
 
-## ✨ Features
+## Features
 
-- **Audio-to-Text Transcription:** Convert audio recordings into text using OpenAI Whisper.
-- **Live Audio Recording:** Record audio directly through your browser's microphone.
-- **Audio File Upload:** Upload existing audio files for transcription.
-- **Editable Transcripts:** View and edit generated transcripts.
-- **Text Formatting:** Format transcripts using bold, italic, underline, and list options.
-- **Download Transcripts:** Export your transcriptions in supported document formats.
-- **AI-Powered Summarization:** Generate concise summaries of lengthy transcripts using an AI language model.
-- **Simple User Interface:** A clean dashboard with navigation and dedicated workspaces.
+- **Audio Upload:** Upload existing audio files for transcription.
+- **Live Recording:** Record audio directly using your browser's microphone.
+- **AI Transcription:** Convert speech into text using OpenAI Whisper.
+- **Editable Transcripts:** Edit and format generated text using the built-in editor.
+- **Text Formatting:** Apply bold, italic, underline, and list formatting.
+- **Document Export:** Download transcripts in supported formats such as TXT, DOCX, and PDF.
+- **AI Summarization:** Generate concise notes from transcripts when the summarization provider is configured.
+- **Automated Setup:** Install project dependencies using a PowerShell script.
+- **One-Command Launch:** Start the frontend and backend using a single script.
 
----
-
-## 🛠️ Tech Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | React.js | Frontend user interface |
-| Vite | Frontend development and build tool |
+| Vite | Frontend development server |
 | Python | Backend programming |
-| Flask | Backend API and request handling |
+| Flask | REST API and backend processing |
 | OpenAI Whisper | Speech recognition and transcription |
-| FFmpeg | Audio processing and format handling |
-| python-docx | Generating downloadable Word documents |
-| Hugging Face / Gemini | AI-powered summarization (depending on configured provider) |
-| CSS | Application styling |
+| FFmpeg | Audio decoding and processing |
+| python-docx | Word document generation |
+| HTML, CSS, JavaScript | Interface development |
+| PowerShell | Automated installation and application startup |
 
----
+## Prerequisites
 
-## 📸 Application Workflow
+Before installing VerbatimAI, make sure the following software is installed on your system:
 
-1. Open VerbatimAI in your browser.
-2. Upload an existing audio file or start recording through your microphone.
-3. Submit the audio for transcription.
-4. Wait for the Whisper model to process the audio.
-5. View and edit the generated transcript.
-6. Format and download your transcript.
-7. Use the summarization feature to generate concise notes from the transcript.
+- **Python 3.10 or 3.11** – Recommended for backend dependency compatibility.
+- **Node.js and npm** – Required for the React frontend.
+- **FFmpeg** – Required for audio processing.
+- **Git** – Required to clone the repository.
+- **PowerShell** – Required to run the setup and launch scripts.
+- **A microphone** – Required for live audio recording.
 
----
+### Verify prerequisites
 
-## 📋 Prerequisites
+Open PowerShell and run:
 
-Before installing VerbatimAI, make sure you have the following installed:
-
-- **Git** – To clone the repository.
-- **Node.js and npm** – To run the React frontend.
-- **Python 3.10 or 3.11** – To run the Flask backend.
-- **FFmpeg** – Required for audio processing by Whisper.
-- **A working microphone** – Required for browser-based recording.
-
-You can verify your installations using:
-
-```bash
-git --version
+```powershell
+python --version
 node --version
 npm --version
-python --version
 ffmpeg -version
+git --version
 ```
 
----
+If any command is not recognized, install the corresponding software and ensure it is available in your system's PATH.
 
-## 🚀 Installation and Setup
+## Installation
 
-Follow these steps to run VerbatimAI locally.
+### Step 1: Clone the repository
 
-### 1. Clone the Repository
-
-```bash
+```powershell
 git clone https://github.com/HarshitRinge89/VerbatimAI.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd VerbatimAI
 ```
 
-### 2. Set Up the Backend
-
-Navigate to the backend directory:
-
-```bash
-cd BackEnd
-```
-
-Create a Python virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate the virtual environment.
-
-**Windows (PowerShell):**
+### Step 2: Run the automated setup
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\setup.ps1
 ```
 
-**Linux / macOS:**
+The setup script automatically:
 
-```bash
-source venv/bin/activate
+- Creates a Python virtual environment.
+- Installs backend dependencies from `requirements.txt`.
+- Installs frontend dependencies using npm.
+
+You only need to run this script during the initial installation or when project dependencies change.
+
+### Step 3: Launch VerbatimAI
+
+```powershell
+.\launch.ps1
+```
+The launch script starts the Flask backend and React frontend in separate PowerShell windows.
+Once both servers are running, open the frontend URL displayed in the terminal.
+Open : http://localhost:5000
+If Vite selects a different port, use the URL displayed in its terminal.
+
+### Subsequent launches
+After the initial installation, simply run:
+
+```powershell
+.\launch.ps1
 ```
 
-Install the required Python dependencies:
+You do not need to recreate the virtual environment or reinstall dependencies every time.
 
-```bash
-pip install -r requirements.txt
+### Stopping the application
+
+Press `Ctrl+C` in both server terminals, or close the terminal windows.
+
+### PowerShell execution policy
+
+If Windows prevents the scripts from running, you can temporarily allow script execution for the current PowerShell session:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\setup.ps1
 ```
 
-If the repository does not contain a `requirements.txt` file yet, install the required packages individually:
+This setting applies only to the current PowerShell process. Run `launch.ps1` from the same session or repeat the temporary policy change in a new session.
 
-```bash
-pip install flask flask-cors openai-whisper python-docx
-```
+## How to Use
 
-Make sure FFmpeg is installed and accessible through your system PATH.
+### Upload an audio file
 
-### 3. Configure the Backend
+1. Open the VerbatimAI dashboard.
+2. Select the audio upload option.
+3. Choose an audio file from your computer.
+4. Submit the file for transcription.
+5. Wait for the generated transcript.
+6. Edit, format, or download the transcript.
 
-Ensure that the Whisper model is configured in your Flask application.
+### Record live audio
 
-For example:
+1. Open the recording panel.
+2. Allow microphone access when prompted by your browser.
+3. Start recording.
+4. Stop the recording when finished.
+5. Submit the recorded audio for transcription.
+6. Review and download the generated text.
 
-```python
-import whisper
+### Generate a summary
 
-model = whisper.load_model("base.en")
-```
+If the AI summarization provider is configured:
 
-**Note:** The `base.en` model is optimized for English transcription. For multilingual transcription, use a multilingual model such as `base` instead.
+1. Generate a transcript.
+2. Navigate to the Summarize section.
+3. Generate a summary of the transcript.
+4. Review the resulting notes.
 
-If you have enabled AI summarization using an external API, configure its API key using an environment variable. Never commit API keys or access tokens to GitHub.
-
-### 4. Set Up the Frontend
-
-Open a new terminal and navigate to the frontend directory:
-
-```bash
-cd FrontEnd
-```
-
-Install the Node.js dependencies:
-
-```bash
-npm install
-```
-
-### 5. Start the Application
-
-**Start the Flask backend:**
-
-From the backend directory, activate your virtual environment and run:
-
-```bash
-python app.py
-```
-
-The backend should start on:
-
-```text
-http://localhost:5000
-```
-
-**Start the React frontend:**
-
-From the frontend directory, run:
-
-```bash
-npm run dev
-```
-
-Vite will provide a local development URL, usually:
-
-```text
-http://localhost:5173
-```
-
-Open the URL in your browser to start using VerbatimAI.
-
----
-
-## 📁 Project Structure
-
-The project is organized into separate frontend and backend components.
+## Project Structure
 
 ```text
 VerbatimAI/
 │
-├── FrontEnd/
+├── backend/
+│   └── app.py
+│
+├── frontend/
 │   ├── public/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── Sidebar.jsx
-│   │   │   ├── Content.jsx
-│   │   │   ├── Transcript.jsx
-│   │   │   └── recordUpload.jsx
-│   │   │
 │   │   ├── services/
-│   │   │   └── ai.js
-│   │   │
 │   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── ...
-│   │
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
-├── BackEnd/
-│   ├── app.py
-│   ├── requirements.txt
-│   └── ...
-│
+├── venv/                 # Created during setup
+├── requirements.txt      # Python dependencies
+├── setup.ps1             # Automated installation
+├── launch.ps1            # Starts frontend and backend
 ├── .gitignore
 └── README.md
 ```
 
-*Note: The directory structure above is illustrative. Adjust it to match the actual repository layout.*
+## Application Architecture
 
----
+```text
+         User
+          |
+          v
+   React Frontend
+          |
+          | Audio upload / recording
+          v
+    Flask Backend
+          |
+          v
+    FFmpeg + Whisper
+          |
+          | Transcribed text
+          v
+   Transcript Editor
+          |
+          +----> Document Export
+          |
+          +----> AI Summarization
+```
 
-## 🔌 Backend API
+The frontend sends audio to the Flask backend. The backend processes the audio using Whisper and returns the generated transcript to the frontend for editing and export.
 
-The Flask backend handles audio processing and communication with the frontend.
+## Backend API
 
 | Endpoint | Method | Description |
 |---|---|---|
 | `/api/transcribe` | POST | Accepts an audio file and returns its transcription. |
-| `/api/summarize` | POST | Accepts transcript text and returns an AI-generated summary. |
+| `/api/summarize` | POST | Accepts transcript text and generates a summary. |
 
-### Transcription Request
+### Transcription
 
-The `/api/transcribe` endpoint accepts audio through a multipart form-data request.
+The transcription endpoint accepts a multipart form-data request containing an `audio` field.
 
-Expected form field:
+### Summarization
 
-```text
-audio: recording.webm
-```
-
-The backend processes the uploaded audio using Whisper and returns the generated transcript.
-
-### Summarization Request
-
-The `/api/summarize` endpoint accepts a JSON request:
+The summarization endpoint accepts a JSON request:
 
 ```json
 {
@@ -262,134 +216,72 @@ The `/api/summarize` endpoint accepts a JSON request:
 }
 ```
 
-The endpoint returns a generated summary.
+External AI summarization may require an API key and provider credits. Configure the required credentials locally using environment variables. Never commit API keys to the repository.
 
----
+## Supported Audio Formats
 
-## 🎧 Supported Audio Formats
+Common audio formats supported through FFmpeg include:
+MP3,WAV,M4A,WebM,FLAC
 
-Audio compatibility depends on the installed FFmpeg codecs and Whisper's supported input formats.
+The configured backend upload limit and available audio codecs determine which files can be processed.
 
-Common formats include:
+## Whisper Model Configuration
 
-- WAV
-- MP3
-- M4A
-- WebM
-- FLAC
+The backend uses the Whisper speech recognition model.
 
----
+The English-only model can be loaded using:
 
-## ⚠️ Troubleshooting
+```python
+import whisper
 
-### 1. FFmpeg not found
+model = whisper.load_model("base.en")
+```
 
-If Whisper reports that FFmpeg is unavailable:
+For multilingual transcription, use a multilingual model:
 
+```python
+model = whisper.load_model("base")
+```
+
+Whisper may download model weights on first use, so an internet connection is required for the initial model download. Transcription speed depends on the selected model and available hardware.
+
+## Troubleshooting
+
+### FFmpeg is not recognized
 - Install FFmpeg.
-- Add its `bin` directory to your system PATH.
-- Restart your terminal.
-- Verify the installation using:
+- Add its `bin` directory to the system PATH.
+- Restart PowerShell.
+- Verify the installation using `ffmpeg -version`.
 
-```bash
-ffmpeg -version
-```
+### Microphone recording does not work
+- Allow microphone access in your browser.
+- Check that your microphone is connected and working.
+- Access the application through localhost or HTTPS.
 
-### 2. Microphone access denied
+### Frontend cannot connect to the backend
+- Ensure the Flask server is running.
+- Check that the frontend API URL matches the backend address.
+- Check the Flask terminal and browser developer console for errors.
 
-If browser recording does not work:
+### Python dependency installation fails
+- Verify that a compatible Python version is installed.
+- Check your internet connection.
+- Ensure the virtual environment was created successfully.
+- Review the error displayed by pip.
 
-- Allow microphone permissions in your browser.
-- Make sure your microphone is connected.
-- Use localhost or HTTPS, since browser microphone access requires a secure context.
+### Transcription is slow
+Whisper transcription can be computationally intensive, particularly on systems without a supported GPU. Try a shorter audio recording or a smaller Whisper model.
 
-### 3. Backend connection errors
+### Summarization fails
+- Verify that the AI provider is configured.
+- Check the API key and environment variables.
+- Check provider usage limits and available credits.
 
-If the frontend cannot communicate with Flask:
-
-- Make sure the backend is running.
-- Verify that the API URL is correct.
-- Check Flask CORS configuration.
-- Check the browser console and Flask terminal for errors.
-
-### 4. Transcription errors
-
-If audio transcription fails:
-
-- Verify that the uploaded audio file is valid.
-- Check that FFmpeg is installed.
-- Ensure the file does not exceed the configured upload size limit.
-- Check the Flask terminal for error messages.
-
-### 5. AI summarization errors
-
-If summarization fails:
-
-- Verify that the configured AI provider is available.
-- Check your API key and environment variables.
-- Check whether your API provider has sufficient usage credits.
-
----
-
-## 🔮 Future Enhancements
-
-Some potential improvements for VerbatimAI include:
-
-- User authentication and personalized accounts.
-- Persistent note storage and CRUD operations.
+## Future Improvements
+- User authentication and registration.
+- Personal note storage with CRUD operations.
 - Transcription history.
-- Multilingual transcription support.
-- Improved speaker identification.
-- Better document export options.
-- Cloud deployment and scalable audio processing.
-- Enhanced AI-generated notes and summaries.
-
----
-
-## 🤝 Contributing
-
-Contributions, suggestions, and bug reports are welcome!
-
-If you would like to contribute:
-
-1. Fork this repository.
-2. Create a new branch:
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-3. Make your changes.
-4. Commit your changes:
-
-```bash
-git commit -m "Add: your feature description"
-```
-
-5. Push your branch:
-
-```bash
-git push origin feature/your-feature-name
-```
-
-6. Open a Pull Request.
-
----
-
-## 👨‍💻 Authors
-
-Developed as a collaborative academic project.
-
-**Project:** VerbatimAI – AI-Powered Speech-to-Text & Note Taking
-
----
-
-## 📄 License
-
-This project is intended for educational and learning purposes.
-
-If you plan to distribute or reuse the project, consider adding an appropriate open-source license.
-
----
-
-⭐ If you find VerbatimAI useful, consider giving the repository a star!
+- Multilingual transcription.
+- Speaker identification.
+- Improved AI-generated summaries.
+- Cloud deployment.
